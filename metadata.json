@@ -1,0 +1,6 @@
+{
+  "name": "SCRIP",
+  "description": "Intelligenter, multimodaler KI-Begleiter für Mathematik, Physik, Philosophie, Forschung und Echtzeit-Sprachkommunikation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

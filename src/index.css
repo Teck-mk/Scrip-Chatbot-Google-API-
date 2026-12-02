@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.32);
+}
+
+/* KaTeX and Markdown polish */
+.scrip-prose {
+  font-size: 0.95rem;
+  line-height: 1.72;
+  letter-spacing: 0.005em;
+}
+
+.scrip-prose p {
+  margin-top: 0.65em;
+  margin-bottom: 0.65em;
+}
+
+.scrip-prose p:first-child {
+  margin-top: 0;
+}
+
+.scrip-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.scrip-prose h1,
+.scrip-prose h2,
+.scrip-prose h3,
+.scrip-prose h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.015em;
+}
+
+.scrip-prose ul,
+.scrip-prose ol {
+  margin-top: 0.5em;
+  margin-bottom: 0.75em;
+  padding-left: 1.35em;
+}
+
+.scrip-prose ul {
+  list-style-type: disc;
+}
+
+.scrip-prose ol {
+  list-style-type: decimal;
+}
+
+.scrip-prose li {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+.scrip-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.scrip-prose th,
+.scrip-prose td {
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+
+.scrip-prose th {
+  background: rgba(46, 168, 255, 0.06);
+  font-weight: 600;
+}
+
+.scrip-prose blockquote {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.35);
+  border-radius: 0.65rem;
+  padding: 0.75rem 1rem;
+  margin: 0.85rem 0;
+  color: inherit;
+}
+
+.dark .scrip-prose blockquote {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.scrip-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.55rem 0.25rem;
+  margin: 0.75rem 0;
+}
+
+/* Highlight.js subtle dark/light integration */
+.hljs {
+  background: transparent !important;
+  color: #e2e8f0;
+}
+
+html:not(.dark) .hljs {
+  color: #1e293b;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-section,
+.hljs-link {
+  color: #60a5fa;
+}
+
+.hljs-string,
+.hljs-title,
+.hljs-name,
+.hljs-type,
+.hljs-attribute,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+  color: #38bdf8;
+}
+
+.hljs-comment,
+.hljs-quote,
+.hljs-deletion {
+  color: #64748b;
+}
+
+.hljs-number,
+.hljs-regexp,
+.hljs-variable,
+.hljs-template-variable {
+  color: #93c5fd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
